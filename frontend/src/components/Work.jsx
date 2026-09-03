@@ -1,9 +1,10 @@
 import React from 'react'
 import { featured } from '../data/content'
+import { useReveal, useSpotlight } from '../lib/enhance'
 
-function Project({ p }) {
+function Project({ p, index }) {
   return (
-    <article className="project">
+    <article className="project stagger" style={{ '--stagger': index }}>
       <div className="project__head">
         <h3 className="project__title">{p.title}</h3>
         <span
@@ -45,14 +46,17 @@ function Project({ p }) {
 }
 
 export default function Work() {
+  const revealRef = useReveal()
+  const gridRef = useSpotlight()
+
   return (
     <section id="work" className="section wrap">
-      <div className="reveal">
+      <div className="reveal" ref={revealRef}>
         <p className="section__label">Selected work</p>
         <h2 className="section__title">Research projects and one production platform.</h2>
-        <div className="work__grid" style={{ marginTop: 44 }}>
-          {featured.map((p) => (
-            <Project key={p.id} p={p} />
+        <div className="work__grid" ref={gridRef} style={{ marginTop: 44 }}>
+          {featured.map((p, i) => (
+            <Project key={p.id} p={p} index={i} />
           ))}
         </div>
       </div>

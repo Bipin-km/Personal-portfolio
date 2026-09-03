@@ -1,7 +1,9 @@
 import React, { useState } from 'react'
 import { profile, contact } from '../data/content'
+import { useReveal } from '../lib/enhance'
 
 export default function Contact() {
+  const revealRef = useReveal()
   const [copied, setCopied] = useState(false)
 
   const copy = async () => {
@@ -20,20 +22,20 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section wrap">
-      <div className="reveal">
+      <div className="reveal" ref={revealRef}>
         <div className="contact__grid">
           <div>
-            <h2 className="section__title">{contact.headline}</h2>
-            <p className="contact__body">{contact.body}</p>
+            <h2 className="section__title stagger" style={{ '--stagger': 0 }}>{contact.headline}</h2>
+            <p className="contact__body stagger" style={{ '--stagger': 1 }}>{contact.body}</p>
 
-            <div className="contact__email">
+            <div className="contact__email stagger" style={{ '--stagger': 2 }}>
               {profile.email}
               <button className="copybtn" onClick={copy} type="button">
                 {copied ? 'copied' : 'copy'}
               </button>
             </div>
 
-            <div>
+            <div className="stagger" style={{ '--stagger': 3 }}>
               <a className="btn btn--primary" href={mailto}>Email me</a>
             </div>
           </div>

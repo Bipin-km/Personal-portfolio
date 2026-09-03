@@ -11,6 +11,7 @@ import Footer from './components/Footer'
 export default function App() {
   return (
     <>
+      <div className="scroll-progress" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
       <Nav />
       <main>
