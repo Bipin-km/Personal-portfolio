@@ -1,22 +1,27 @@
 import React from 'react'
-import Navbar from './components/Navbar'
-import Home from './pages/Home'
-import About from './pages/About'
-import Skills from './pages/Skills'
-import Projects from './pages/Projects'
-import Contact from './pages/Contact'
+import Nav from './components/Nav'
+import Hero from './components/Hero'
+import Work from './components/Work'
+import Approach from './components/Approach'
+import Stack from './components/Stack'
+import More from './components/More'
+import Contact from './components/Contact'
+import Footer from './components/Footer'
 
 export default function App() {
   return (
-    <div>
-      <Navbar />
+    <>
+      <div className="grain" aria-hidden="true" />
+      <Nav />
       <main>
-        <section id="home"><Home /></section>
-        <section id="about"><About /></section>
-        <section id="skills"><Skills /></section>
-        <section id="projects"><Projects /></section>
-        <section id="contact"><Contact /></section>
+        <Hero />
+        <Work />
+        <Approach />
+        <Stack />
+        <More />
+        <Contact />
       </main>
-    </div>
+      <Footer />
+    </>
   )
 }

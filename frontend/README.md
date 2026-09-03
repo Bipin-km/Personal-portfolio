@@ -1,116 +1,57 @@
-# Frontend - Portfolio UI
+# Frontend - Portfolio
 
-Modern React application with premium design, dark mode, and smooth interactions.
+Single-page React site for Bipin Kumar Marasini. Dark, type-driven, no runtime
+dependencies on the backend.
 
-## ✨ Features
+## Stack
 
-- 🎨 Modern gradient design with dark mode
-- 📱 Fully responsive (mobile, tablet, desktop)
-- ⚡ Fast performance with Vite
-- 🎯 Category filtering for skills & projects
-- 📊 Visual proficiency bars
-- 🎮 Gamification with XP & badges
-- 🔄 Smooth animations & transitions
+- React 18 + Vite
+- Plain CSS with custom properties (`src/styles.css`), one dark theme
+- Self-hosted fonts via `@fontsource` (Space Grotesk, JetBrains Mono)
+- No router, no state library, no API calls
 
-## 🚀 Setup
+## Run
 
 ```bash
-# Install
 npm install
-
-# Create .env
-cp .env.example .env
-
-# Edit .env with API URL
-VITE_API_URL=http://localhost:4000/api
-
-# Start dev server
-npm run dev
-```
-
-✅ Runs on `http://localhost:5173`
-
-## 📦 Build
-
-```bash
-# Production build
-npm run build
-
-# Preview build
+npm run dev      # http://localhost:5173
+npm run build    # -> dist/
 npm run preview
 ```
 
-## 📁 Structure
+## Where things live
 
 ```
 src/
-├── pages/
-│   ├── Home.jsx       🎯 Hero + badges
-│   ├── About.jsx      📋 Timeline + achievements  
-│   ├── Skills.jsx     🛠️  Filters + proficiency bars
-│   ├── Projects.jsx   📁 Filters + dates
-│   └── Contact.jsx    📧 Form + notifications
-├── components/
-│   ├── Navbar.jsx
-│   ├── ParticlesCanvas.jsx
-│   └── BadgePopup.jsx
-├── utils/
-│   └── xp.js          🎮 Gamification
-├── App.jsx
-├── index.css          🎨 All styling
-└── main.jsx
+  data/content.js     all copy and project data (single source of truth)
+  styles.css          design system: tokens, layout, components
+  components/
+    Nav.jsx
+    Hero.jsx
+    Work.jsx          featured projects (2x2 grid, metric readouts)
+    Approach.jsx      short prose + timeline
+    Stack.jsx         grouped capability lists
+    More.jsx          secondary projects
+    Contact.jsx       email + links (mailto, no form backend)
+    Footer.jsx
+    Icons.jsx         GitHub / LinkedIn marks
+  App.jsx
+  main.jsx
 ```
 
-## 🎨 Customization
+## Editing content
 
-### Colors
-Edit `src/index.css`:
-```css
-:root {
-  --accent: #06b6d4;              /* Primary cyan */
-  --accent-dark: #0891b2;
-  --grad-primary: linear-gradient(...);  /* Buttons */
-  --grad-accent: linear-gradient(...);   /* Secondary */
-}
-```
+Everything visible on the page comes from `src/data/content.js`. Update project
+numbers, the timeline, the stack list, and contact text there. Keep metrics
+accurate: only ship numbers that come from real results.
 
-### Content
-Update API calls in page components:
-```javascript
-const base = import.meta.env.VITE_API_URL || '/api'
-fetch(`${base}/projects`)
-```
+## Motion
 
-## 🔧 Environment
+The only automatic animation is the hero entrance on load, gated behind
+`prefers-reduced-motion: no-preference`. The rest is hover and focus feedback.
+Content is always rendered visible, with no JavaScript gate.
 
-Required in `.env`:
-```
-VITE_API_URL=http://localhost:4000/api
-```
+## Deploy
 
-Defaults to `/api` if not set.
-
-## 📊 Category Filters
-
-**Skills**: Frontend, Backend, AI/ML, DevOps
-**Projects**: Web, AI/ML, Hackathon
-
-## 💡 Tips
-
-- Dark mode auto-detects system preference
-- Add more pages in `src/pages/`
-- Reuse components from `src/components/`
-- Style with Tailwind-like CSS or inline styles
-
-## 🌐 Deployment
-
-Deploy to Vercel, Netlify, or any static host:
-
-```bash
-npm run build
-# Upload dist/ folder
-```
-
----
-
-**Frontend for [Portfolio](../README.md)**
+Static build. Point any static host at `dist/`. On Vercel, set the project root
+to `frontend/` and let it run `npm run build`.
