@@ -49,7 +49,7 @@ export default function Work() {
     <section id="work" className="section wrap">
       <div className="reveal">
         <p className="section__label">Selected work</p>
-        <h2 className="section__title">Three research efforts and one that shipped.</h2>
+        <h2 className="section__title">Research projects and one production platform.</h2>
         <div className="work__grid" style={{ marginTop: 44 }}>
           {featured.map((p) => (
             <Project key={p.id} p={p} />

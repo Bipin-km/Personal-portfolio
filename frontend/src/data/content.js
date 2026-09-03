@@ -11,9 +11,9 @@ export const profile = {
   githubHandle: 'github.com/Bipin-km',
   linkedin: 'https://www.linkedin.com/in/bipin-k-marasini-75795b334/',
   availability: 'Open to remote and Kathmandu Valley roles',
-  headline: 'I make large models small enough to ship.',
+  headline: 'Efficient AI, applied to real problems.',
   intro:
-    'Recent computer engineering graduate working on model compression, distillation, and efficient deep learning. I also build and deploy the full stack around the models.',
+    "I'm a recent computer engineering graduate. I work on efficient model development, and I want to put it to work on data science, automation, and apps that solve real problems.",
 }
 
 // Featured work: the three research efforts plus the production platform.
@@ -86,8 +86,8 @@ export const featured = [
 
 export const approach = {
   paragraphs: [
-    'My research sits on one question: how small and cheap can a model get before it stops being useful. That has meant pruning, distillation, quantization, and spiking architectures across text, vision, and audio.',
-    'On the product side I have shipped and operated a production platform end to end, from the React frontend to FastAPI services, the database, and deployment. The two halves feed each other. Research keeps the models honest, production keeps them practical.',
+    'My main interest is efficient AI model development: pruning, distillation, quantization, and spiking architectures that keep models small and cheap to run without giving up much accuracy. I have worked on this across text, vision, and audio.',
+    'I also want to work on the applied side: data science, automation, and apps that solve real problems. I have already shipped and operated a production platform end to end, from the React frontend to FastAPI services, the database, and deployment.',
   ],
   timeline: [
     {
@@ -163,5 +163,5 @@ export const more = [
 export const contact = {
   headline: 'Open to work',
   body:
-    'I am looking for entry-level ML or full-stack roles, remote or in the Kathmandu Valley. If your team works on efficient models, edge AI, or generative systems, I would like to hear from you.',
+    "I'm open to ML, full-stack, or broader computer engineering work, remote or around the Kathmandu Valley. Security system design, automation, data pipelines: I care about the problem, not the title. I learn fast, and I'm comfortable both building quickly with AI tools like Claude and going deep to understand a system properly.",
 }

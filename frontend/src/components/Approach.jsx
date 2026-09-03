@@ -5,7 +5,7 @@ export default function Approach() {
   return (
     <section id="approach" className="section wrap">
       <div className="reveal">
-        <h2 className="section__title">How I work</h2>
+        <h2 className="section__title">What I want to work on</h2>
         <div className="approach__grid" style={{ marginTop: 40 }}>
           <div className="prose">
             {approach.paragraphs.map((para, i) => (
