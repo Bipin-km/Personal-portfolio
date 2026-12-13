@@ -127,8 +127,8 @@ export const research = [
     subtitle: 'Gate-free retention for energy-efficient spiking vision',
     status: 'Manuscript in preparation',
     statusTone: 'draft',
-    role: 'Second author · B.E. major project',
-    authors: 'D. S. Chaudhary, B. K. Marasini, K. Shrestha, R. Kathayat, S. Maharjan',
+    role: 'Co-first author · B.E. major project',
+    authors: 'D. S. Chaudhary*, B. K. Marasini*, K. Shrestha, R. Kathayat, S. Maharjan  (*equal contribution)',
     origin: 'Our B.E. major project at Thapathali Campus.',
     question:
       'Spiking networks promise multiplication-free inference, but spiking transformers bring back softmax attention and dense gates. Can token mixing stay binary and sparse end to end?',
