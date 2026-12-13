@@ -1,53 +1,39 @@
 # Personal Portfolio
 
-**Student:** Bipin Kumar Marasini  
-**Roll No:** THA078BCT014
+Portfolio site for **Bipin Kumar Marasini**, AI/ML engineer (model compression,
+distillation, efficient deep learning) with production full-stack experience.
 
-A modern, responsive full-stack portfolio website showcasing technical skills, projects, and professional background.
+## Layout
 
-## Tech Stack
+- **`frontend/`** - React 18 + Vite single-page site. Self-contained: all content
+  lives in `frontend/src/data/content.js`, no API calls, no database. This is
+  what gets deployed.
+- **`backend/`** - Original Express + Prisma + PostgreSQL API from the lab
+  assignment. Kept for reference. The current site does not use it.
 
-- **Frontend:** React 18, Vite, CSS3 with Gradients
-- **Backend:** Node.js, Express.js
-- **ORM:** Prisma
-- **Database:** PostgreSQL
-- **Deployment:** Vercel (Frontend), Render (Backend), Supabase (Database)
+## Run the site
 
-## Features
-
-- Dynamic content from REST API with graceful fallback to mock data
-- Category-based filtering for skills and projects
-- Responsive design with dark mode support
-- Professional timeline and project showcase
-- Contact form with form handling
-- XP and badge gamification system
-
-## Quick Start
-
-### Frontend
 ```bash
 cd frontend
 npm install
-npm run dev  # Runs on http://localhost:5173
+npm run dev      # http://localhost:5173
+npm run build    # -> frontend/dist/
 ```
 
-### Backend
-```bash
-cd backend
-npm install
-npm start    # Runs on http://localhost:4000
-```
+## Deploy
 
-## Project Links
+Static build from `frontend/`. On Vercel, set the project root to `frontend/`
+with build command `npm run build` and output directory `dist`.
 
-- **GitHub:** [Bipin-km/Personal-portfolio](https://github.com/Bipin-km/Personal-portfolio)
-- **Live:** [https://personal-portfolio-flame-five-37.vercel.app/](https://personal-portfolio-flame-five-37.vercel.app/) 
+- **Live:** https://personal-portfolio-flame-five-37.vercel.app/
+- **Source:** https://github.com/Bipin-km/Personal-portfolio
 
-## Documentation
+## Editing
 
-- [Frontend README](./frontend/README.md)
-- [Backend README](./backend/README.md)
+Update `frontend/src/data/content.js` for copy, projects, timeline, and contact
+details. Design tokens and layout are in `frontend/src/styles.css`.
 
 ---
 
-Built as part of Internet and Intranet Lab assignment
+Originally built for the Internet and Intranet Lab assignment, since rebuilt as
+a standalone portfolio.

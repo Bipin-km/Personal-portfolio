@@ -1,9 +1,11 @@
 import React, { useState } from 'react'
 import { profile, contact } from '../data/content'
+import { GitHubIcon, LinkedInIcon } from './Icons'
 import { useReveal } from '../lib/enhance'
+import { Star } from './Section'
 
 export default function Contact() {
-  const revealRef = useReveal()
+  const ref = useReveal()
   const [copied, setCopied] = useState(false)
 
   const copy = async () => {
@@ -16,39 +18,35 @@ export default function Contact() {
     }
   }
 
-  const mailto =
-    `mailto:${profile.email}` +
-    `?subject=${encodeURIComponent('Role for an ML / full-stack engineer')}`
+  const mailto = `mailto:${profile.email}?subject=${encodeURIComponent('Hello from your portfolio')}`
 
   return (
     <section id="contact" className="section wrap">
-      <div className="reveal" ref={revealRef}>
-        <div className="contact__grid">
-          <div>
-            <h2 className="section__title stagger" style={{ '--stagger': 0 }}>{contact.headline}</h2>
-            <p className="contact__body stagger" style={{ '--stagger': 1 }}>{contact.body}</p>
+      <div className="contact reveal" ref={ref}>
+        <Star className="contact__star contact__star--a" size={28} />
+        <Star className="contact__star contact__star--b" size={16} />
+        <p className="section__label">
+          <span className="section__n">§ 07</span>
+          <span className="section__rule" aria-hidden="true" />
+          <span>Contact</span>
+        </p>
+        <h2 className="contact__title">{contact.headline}</h2>
+        <p className="contact__body">{contact.body}</p>
 
-            <div className="contact__email stagger" style={{ '--stagger': 2 }}>
-              {profile.email}
-              <button className="copybtn" onClick={copy} type="button">
-                {copied ? 'copied' : 'copy'}
-              </button>
-            </div>
+        <div className="contact__email">
+          <a href={mailto}>{profile.email}</a>
+          <button className="copybtn" onClick={copy} type="button" aria-live="polite">
+            {copied ? 'Copied' : 'Copy'}
+          </button>
+        </div>
 
-            <div className="stagger" style={{ '--stagger': 3 }}>
-              <a className="btn btn--primary" href={mailto}>Email me</a>
-            </div>
-          </div>
-
-          <div className="linklist">
-            <a href={profile.github} target="_blank" rel="noreferrer">
-              {profile.githubHandle}
-            </a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer">
-              LinkedIn
-            </a>
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          </div>
+        <div className="contact__links">
+          <a href={profile.github} target="_blank" rel="noreferrer">
+            <GitHubIcon /> {profile.githubHandle}
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">
+            <LinkedInIcon /> {profile.linkedinHandle}
+          </a>
         </div>
       </div>
     </section>
